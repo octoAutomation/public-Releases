@@ -5,11 +5,15 @@ You write the model in the `.c4` DSL. It draws C4 views, keeps hand-made layouts
 
 It runs locally and works offline. No server and no account are needed.
 
-![C4Lens viewer landing page listing the views of a model, from landscape down to containers](screenshots/viewer.png)
+![C4Lens viewer showing the starter model's views grouped by C4 level](screenshots/viewer.png)
 
 A view exported as SVG or PNG, here the system context of C4Lens itself:
 
 ![C4 system context diagram exported by C4Lens](screenshots/context-diagram.png)
+
+A model can also hold several states of the architecture (legacy, waves, target). The Layers view stacks them so you can see what changes between them:
+
+![Layers view: four states of a container view stacked as tilted sheets, with lines joining each changed element](screenshots/layers.png)
 
 Get the latest build from the [Releases page](../../releases?q=c4-lens) (tagged `c4-lens-v<version>`).
 
@@ -34,11 +38,12 @@ In the repo you want to document:
 
 ```bash
 c4lens init
+c4lens build
 ```
 
-This writes a starter model at `docs/architecture/model/model.c4`, a `c4lens.config.json`, and a `.mcp.json` entry so Claude Code finds the MCP server. Nothing existing is overwritten unless you pass `--force`.
+`init` writes a starter model with a context, container, component and dynamic view at `docs/architecture/model/model.c4`, a `c4lens.config.json`, and a `.mcp.json` entry so Claude Code finds the MCP server. Nothing existing is overwritten unless you pass `--force`. `build` writes `docs/architecture/index.html`; open it in a browser.
 
-Run `c4lens --help` for the other commands: build the viewer, edit layouts, export SVG and PNG, and migrate C4 InterFlow models.
+The guides ship with the package. Run `c4lens guide` to list them and `c4lens guide getting-started` for a 15-minute tutorial. `c4lens --help` lists the commands.
 
 ## Your data
 
@@ -50,4 +55,4 @@ It is provided as-is, with no warranty.
 
 ## License
 
-Apache License 2.0 — see [LICENSE](LICENSE). Third-party components and credits are listed in [NOTICE](NOTICE).
+Apache License 2.0. See [LICENSE](LICENSE). Third-party components and credits are listed in [NOTICE](NOTICE).
