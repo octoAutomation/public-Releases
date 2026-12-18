@@ -30,6 +30,14 @@ Requires [Node.js](https://nodejs.org) 22.22.3 or newer.
 
 3. Check it: `c4lens --version`
 
+`npm install` still downloads C4Lens's dependencies from the npm registry. On a machine that can't reach it (behind a proxy or offline), npm waits with no output. Use the offline build instead: download `c4lens-<version>-offline.tgz`, which carries its dependencies (Windows, macOS and Linux on x64 and arm64), and run:
+
+```bash
+npm install -g ./c4lens-<version>-offline.tgz --offline
+```
+
+It is about 17 MB and takes up to a minute to unpack.
+
 To update, download the newer `.tgz` and run the same command. To remove it, run `npm uninstall -g c4lens`.
 
 ## Use it
